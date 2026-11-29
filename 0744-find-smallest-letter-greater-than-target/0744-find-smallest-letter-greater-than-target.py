@@ -1,22 +1,12 @@
 class Solution:
-    def nextGreatestLetter(self, letters: List[str], target: str) -> str:
-        # for c in letters:
-        #     if c>target:
-        #         return c
-        # return letters[0]
-        left,right=0,len(letters)-1
+    def nextGreatestLetter(self, letters: list[str], target: str) -> str:
+        left=0
+        right=len(letters)-1
         while left<=right:
             mid=(left+right)//2
             if letters[mid]<=target:
                 left=mid+1
-            else:
+            elif letters[mid]>target:
                 right=mid-1
-        if left==len(letters):
-            return letters[0]
-        return letters[left]
-
-        
-
-        
-        
+        return letters[left%len(letters)]
         
